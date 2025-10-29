@@ -1,0 +1,209 @@
+.channel-card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.channel-card.active {
+  border-color: #bfdbfe;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.channel-card.inactive {
+  opacity: 0.6;
+}
+
+.channel-card-content {
+  padding: 1.5rem;
+}
+
+.channel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.channel-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.channel-icon {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.channel-icon.active {
+  background: #dbeafe;
+}
+
+.channel-icon.inactive {
+  background: #f1f5f9;
+}
+
+.channel-icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.channel-icon.active .icon {
+  color: #2563eb;
+}
+
+.channel-icon.inactive .icon {
+  color: #94a3b8;
+}
+
+.channel-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.toggle-button {
+  position: relative;
+  display: inline-flex;
+  height: 2rem;
+  width: 3.5rem;
+  align-items: center;
+  border-radius: 9999px;
+  transition: background-color 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.toggle-button:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #3b82f6;
+}
+
+.toggle-button.active {
+  background: #2563eb;
+}
+
+.toggle-button.inactive {
+  background: #cbd5e1;
+}
+
+.toggle-slider {
+  display: inline-block;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.toggle-slider.active {
+  transform: translateX(1.75rem);
+}
+
+.toggle-slider.inactive {
+  transform: translateX(0.25rem);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  border-radius: 0.5rem;
+  padding: 1rem;
+  border: 1px solid;
+}
+
+.metric-card.voltage {
+  background: linear-gradient(to bottom right, #fffbeb, #fed7aa);
+  border-color: #fde68a;
+}
+
+.metric-card.current {
+  background: linear-gradient(to bottom right, #f5f3ff, #ddd6fe);
+  border-color: #c4b5fd;
+}
+
+.metric-card.sensor {
+  background: linear-gradient(to bottom right, #ecfdf5, #a7f3d0);
+  border-color: #6ee7b7;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.metric-header .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.metric-card.voltage .icon {
+  color: #d97706;
+}
+
+.metric-card.current .icon {
+  color: #7c3aed;
+}
+
+.metric-card.sensor .icon {
+  color: #059669;
+}
+
+.metric-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.metric-value.active.voltage {
+  color: #b45309;
+}
+
+.metric-value.active.current {
+  color: #6d28d9;
+}
+
+.metric-value.active.sensor {
+  color: #047857;
+}
+
+.metric-value.inactive {
+  color: #94a3b8;
+}
+
+.chart-section {
+  margin-bottom: 1rem;
+}
+
+.chart-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.5rem;
+}
+
+.offline-message {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.offline-text {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
