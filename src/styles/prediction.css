@@ -1,0 +1,97 @@
+.prediction-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e6eef8;
+  box-shadow: 0 4px 8px rgba(16, 24, 40, 0.04);
+  max-width: 380px;
+  margin-top: 1rem;
+}
+
+.prediction-header h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.prediction-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prediction-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.prediction-row .label {
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.prediction-row .value {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pred-true .value {
+  color: #b91c1c; /* red when prediction is true (will cross) */
+}
+
+.pred-false .value {
+  color: #065f46; /* green when safe */
+}
+
+.prediction-empty {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.prediction-history {
+  margin-top: 0.5rem;
+}
+
+.prediction-history h4 {
+  margin: 0.25rem 0;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.prediction-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.prediction-history li {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.prediction-history li.h-true {
+  color: #9b1c1c;
+}
+
+.prediction-history li.h-false {
+  color: #065f46;
+}
+
+.prediction-history .h-time {
+  min-width: 4.5rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .prediction-card {
+    max-width: 100%;
+    margin-top: 0.75rem;
+  }
+}

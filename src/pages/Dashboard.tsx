@@ -1,11 +1,16 @@
 import { useState, useEffect } from "react";
-import { Activity, Power, Zap, Gauge, Battery } from "lucide-react";
+import { Activity, Power, Zap, Gauge, Battery, LogOut } from "lucide-react";
 import ChannelCard from "../components/ChannelCard";
+import PredictionCard from "../components/PredictionCard";
 import { Channel } from "../types";
 import "../styles/dashboard.css";
 import mqtt from "mqtt";
 
-function Dashboard() {
+interface DashboardProps {
+  onLogout: () => void;
+}
+
+function Dashboard({ onLogout }: DashboardProps) {
   const [channels, setChannels] = useState<Channel[]>([
     {
       id: 1,
@@ -89,7 +94,7 @@ function Dashboard() {
               isActive,
               voltage: newVoltage,
               current: newCurrent,
-              // sensorValue: newSensorValue,
+              sensorValue: newSensorValue,
               voltageHistory: newVoltageHistory,
               currentHistory: newCurrentHistory,
               sensorHistory: newSensorHistory,
@@ -140,6 +145,10 @@ function Dashboard() {
     channels.reduce((sum, c) => sum + (c.isActive ? c.sensorValue : 0), 0) /
     (activeChannels || 1);
 
+  const [activeTab, setActiveTab] = useState<"overview" | "prediction">(
+    "overview"
+  );
+
   return (
     <div className="dashboard-container">
       <div className="dashboard-wrapper">
@@ -156,9 +165,15 @@ function Dashboard() {
                 </p>
               </div> */}
             </div>
-            <div className="live-indicator">
-              <div className="live-dot"></div>
-              <span className="live-text">Live</span>
+            <div className="header-controls">
+              <div className="live-indicator">
+                <div className="live-dot"></div>
+                <span className="live-text">Live</span>
+              </div>
+              <button onClick={onLogout} className="logout-button">
+                <LogOut className="logout-icon" />
+                <span>Logout</span>
+              </button>
             </div>
           </div>
 
@@ -203,14 +218,42 @@ function Dashboard() {
           </div>
         </header>
 
-        <div className="channels-grid">
-          {channels.map((channel) => (
-            <ChannelCard
-              key={channel.id}
-              channel={channel}
-              onToggle={toggleChannel}
-            />
-          ))}
+        {/* Tabs: Overview (channels) / Prediction */}
+        <div className="dashboard-tabs">
+          <nav className="tabs">
+            <button
+              className={`tab ${activeTab === "overview" ? "active" : ""}`}
+              onClick={() => setActiveTab("overview")}
+            >
+              Overview
+            </button>
+            <button
+              className={`tab ${activeTab === "prediction" ? "active" : ""}`}
+              onClick={() => setActiveTab("prediction")}
+            >
+              Prediction
+            </button>
+          </nav>
+
+          <div className="tab-content">
+            {activeTab === "overview" && (
+              <div className="channels-grid">
+                {channels.map((channel) => (
+                  <ChannelCard
+                    key={channel.id}
+                    channel={channel}
+                    onToggle={toggleChannel}
+                  />
+                ))}
+              </div>
+            )}
+
+            {activeTab === "prediction" && (
+              <div className="prediction-tab">
+                <PredictionCard />
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
